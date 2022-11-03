@@ -1,4 +1,4 @@
-Welcome to the foamUT wiki! This framework is largely based on Catch2 v3.x so you would be writing
+Welcome to the foamUT wiki! This framework is largely based on Catch2 v3.x so you will be writing
 tests the same way you would write them in Catch2.
 
 - [Introduction](Introduction)
@@ -16,7 +16,7 @@ tests the same way you would write them in Catch2.
 
 ## A dev?
 
-- **[Working with multiple OpenFOAM forks](Multiple OpenFOAM forks)**
+- **[Working with multiple OpenFOAM forks](Multiple-OpenFOAM-forks)**
 - [Code overview](Code-overview)
 
 ### Ideas
