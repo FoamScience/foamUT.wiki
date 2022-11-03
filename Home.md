@@ -9,18 +9,18 @@ tests the same way you would write them in Catch2.
 ## A user?
 
 - **[Basic usage](users/Basic-usage)**
-- [What makes good tests](users/Good-tests.md)
-- [Generate HTML reports](users/Reports.md)
-- [Things to play around with](users/Play-around.md)
+- [What makes good tests](Good-tests)
+- [Generate HTML reports](Reports)
+- [Things to play around with](Play-around)
 - [Catch2 v3 Documentation](https://github.com/catchorg/Catch2/blob/devel/docs/Readme.md#top)
 
 ## A dev?
 
-- **[Working with multiple OpenFOAM forks](dev/Multiple-OpenFOAM-forks)**
-- [Code overview](dev/Code-overview)
+- **[Working with multiple OpenFOAM forks](Multiple-OpenFOAM-forks)**
+- [Code overview](Code-overview)
 
 ## Ideas
 
 The following ideas take priority if you want to contribute:
 
-- [Mocking IOobject for no Disk interactions](ideas/Mock-IOobject)
+- [Mocking IOobject for no Disk interactions](Mock-IOobject)
