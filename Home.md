@@ -10,14 +10,14 @@ tests the same way you would write them in Catch2.
 
 - **[Basic usage](users/Basic-usage)**
 - [What makes good tests](users/Good-tests)
-- [Generate HTML reports](Reports)
-- [Things to play around with](Play-around)
+- [Generate HTML reports](users/Reports)
+- [Things to play around with](users/Play-around)
 - [Catch2 v3 Documentation](https://github.com/catchorg/Catch2/blob/devel/docs/Readme.md#top)
 
 ## A dev?
 
-- **[Working with multiple OpenFOAM forks](Multiple-OpenFOAM-forks)**
-- [Code overview](Code-overview)
+- **[Working with multiple OpenFOAM forks](devs/Multiple-OpenFOAM-forks)**
+- [Code overview](devs/Code-overview)
 
 ## Ideas
 
