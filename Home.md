@@ -16,8 +16,8 @@ tests the same way you would write them in Catch2.
 
 ## A dev?
 
-- **[Working with multiple OpenFOAM forks](devs/Multiple-OpenFOAM-forks)**
-- [Code overview](devs/Code-overview)
+- **[Working with multiple OpenFOAM forks](dev/Multiple-OpenFOAM-forks)**
+- [Code overview](dev/Code-overview)
 
 ## Ideas
 
