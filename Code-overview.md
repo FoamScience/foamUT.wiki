@@ -19,4 +19,4 @@ that need to be dereference on the start of each test case.
 > will always be there, unless you go out of your way to make this fail of course.
 
 Also, as the time object is shared by all tests, remember to set it to 0 again if you increment it. This
-was detailed at [Basic usage](/users/Basic-usage).
+was detailed at [Basic usage](Basic-usage).

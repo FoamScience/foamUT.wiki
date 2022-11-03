@@ -8,7 +8,7 @@ tests the same way you would write them in Catch2.
 
 ## A user?
 
-- **[Basic usage](users/Basic-usage)**
+- **[Basic usage](Basic-usage)**
 - [What makes good tests](Good-tests)
 - [Generate HTML reports](Reports)
 - [Things to play around with](Play-around)
