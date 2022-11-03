@@ -9,9 +9,9 @@ tests the same way you would write them in Catch2.
 ## A user?
 
 - **[Basic usage](users/Basic-usage)**
-- [What makes good tests](users/Good-tests)
-- [Generate HTML reports](users/Reports)
-- [Things to play around with](users/Play-around)
+- [What makes good tests](users/Good-tests.md)
+- [Generate HTML reports](users/Reports.md)
+- [Things to play around with](users/Play-around.md)
 - [Catch2 v3 Documentation](https://github.com/catchorg/Catch2/blob/devel/docs/Readme.md#top)
 
 ## A dev?
