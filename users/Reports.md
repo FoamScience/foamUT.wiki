@@ -21,4 +21,6 @@ In CI environments, it's recommended to run `Alltest` but you can also add a job
 the reports and store them as artifacts.
 
 Here is an example of such reports:
-![](/users/exampleReports.png)
+![file](https://user-images.githubusercontent.com/34474472/199763006-c0748355-9720-423c-b720-7686ccb9a211.png)
+
+
