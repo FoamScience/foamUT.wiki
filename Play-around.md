@@ -70,3 +70,7 @@ which executes tests only mentioned in a single file you pass to the script. The
 A sample of what can be done by integrating **foamUT** tests with [Neovim](https://github.com/neovim/neovim) for
 example is shown bellow (This can be done in approx. 150 lines of Lua code):
 
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/34474472/200134328-4f8aa363-51cc-4731-9a73-f1354a97f05f.gif" width="85%" alt="Catch2 foamUT Neovim integration">
+</p>
