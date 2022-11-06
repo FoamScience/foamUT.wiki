@@ -18,6 +18,7 @@ tests the same way you would write them in Catch2.
 
 - **[Working with multiple OpenFOAM forks](Multiple-OpenFOAM-forks)**
 - [Code overview](Code-overview)
+- [Integration with IDEs and text editors](Integration-with-editors)
 
 ## Ideas
 
