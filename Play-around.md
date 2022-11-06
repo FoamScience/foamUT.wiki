@@ -56,4 +56,4 @@ to see the full error message as you normally do with solvers.
 
 ## Integration with text editors
 
-Moved to [its own Wiki page](Integration-with-editors.md)
+Moved to [its own Wiki page](Integration-with-editors)
