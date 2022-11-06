@@ -11,9 +11,9 @@ To be able to compile your code with all OpenFOAM forks, all versions need to ha
 the test driver to. This is not the case; because, at least, Foam-Extend doesn't have a `libPstream.so`. Its
 parallel functionality is still in `libfoam.so`.
 
-The solution to this to have a list of vital libraries which we check for their existence. If there is no such
-library file, we create a dummy one and remove at when finish all the tests. This is translated into
-`dummyLibChecks` bash variable near the start of the `Alltest` script.
+The solution to this to have a list of vital libraries which need to be present on each system. If there is no such
+library file, we create a dummy one and remove it when all the tests are finished. This is translated into
+`dummyLibChecks` Bash variable near the start of the `Alltest` script.
 
 This is a decent solution; because without that dummy file, you wouldn't be able to compile your tests. But
 it should never be actually loaded. If it gets accidentally loaded, the compiler will complain that it's too short.
@@ -29,12 +29,12 @@ If you want to change this behavior, change the `caseRun` variable near the star
 In CI environments, timing-out commands that might hang is crucial. `Alltest` makes sure your processes get killed
 even if they get into some sort of an infinite loop, or just hang for whatever reason.
 
-The default timeout is 15 secs, and you can change it by simply set the `CATCH_TIMEOUT` environment variable.
+The default timeout is 15 secs, and you can change it by simply setting the `CATCH_TIMEOUT` environment variable.
 
 ## The proposed test driver
 
 The [example test driver](https://github.com/FoamScience/foamUT/blob/master/tests/testDriver.C) is written in a way
-that works with any OpenFOAM work, simply by letting the fork handle the OpenFOAM initialization parts on its own.
+that works with any OpenFOAM fork, simply by letting the fork handle the OpenFOAM initialization parts on its own.
 
 The idea is to split options passed to Catch and options passed to the OpenFOAM side with a `---`:
 ```bash

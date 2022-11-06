@@ -1,12 +1,10 @@
-# Basic usage
-
 > If you're new to Unit Testing, please read through these docs first:
 > - [Catch2 test cases and sections](https://github.com/catchorg/Catch2/blob/devel/docs/test-cases-and-sections.md)
 > - [Catch2 assertions](https://github.com/catchorg/Catch2/blob/devel/docs/assertions.md)
 
 ## Proper test case usage
 
-Catch2 supports both regular Test Case and BDD-style (Given, When, Then...) Test Cases. Although it's recommended
+Catch2 supports both regular Test Case and BDD-style (Given, When, Then...) test cases. Although it's recommended
 to stick to a single style throughout your test codebase; there is nothing stopping you from mixing and matching -
 especially if you want type-based test cases.
 
@@ -64,7 +62,8 @@ Setup, check, tear-down. The following details on what to do in each part:
 ```cpp
 TEST_CASE("Case title", "[serial][cavity]") {
     // Setup
-    //
+    // Check
+    // Tear-down
 }
 ```
 

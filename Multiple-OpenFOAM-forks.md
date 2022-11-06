@@ -22,4 +22,4 @@ The cleanest way to do this is by:
 Then you can adjust CI jobs to run only the associated OpenFOAM fork checks on the branches.
 
 You can follow this model in your code too; branch off to a fork-specific branch and only commit
-implementation changes. That way you can at least have a consistent interface through all supported forks.
+implementation changes there. That way you can at least have a consistent interface through all supported forks.

@@ -1,9 +1,9 @@
 # Generate HTML reports
 
 Catch2 is capable of generating reports in [many formats](https://github.com/catchorg/Catch2/blob/devel/docs/reporters.md).
-I may end up a custom reporter just for OpenFOAM cases in the future. But for now, the preferred format is XML.
+I may end up creating a custom reporter just for OpenFOAM cases in the future. But for now, the preferred format is XML.
 
-There is a [XSLTproc style sheet](https://github.com/FoamScience/foamUT/blob/master/style/catch2HTML.xslt) to format
+There is a basic [XSLTproc style sheet](https://github.com/FoamScience/foamUT/blob/master/style/catch2HTML.xslt) to format
 the generated XML reports into HTML documents.
 
 These reports are generated in the following way:
