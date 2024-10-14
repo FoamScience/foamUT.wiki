@@ -1,7 +1,12 @@
+> [!WARNING]
+> HTML reporting is now outdated, JSON output is preferred for easier integration with text editors.
+> You can still use `./Alltest --report --html` for producing HTML reports though.
+
+
 # Generate HTML reports
 
 Catch2 is capable of generating reports in [many formats](https://github.com/catchorg/Catch2/blob/devel/docs/reporters.md).
-I may end up creating a custom reporter just for OpenFOAM cases in the future. But for now, the preferred format is XML.
+I may end up creating a custom reporter just for OpenFOAM cases in the future. But for now, the preferred format is ~~XML~~ JSON.
 
 There is a basic [XSLTproc style sheet](https://github.com/FoamScience/foamUT/blob/master/style/catch2HTML.xslt) to format
 the generated XML reports into HTML documents.
@@ -13,7 +18,7 @@ These reports are generated in the following way:
 
 To generate the reports (Which mention both Catch version and the OpenFOAM version):
 ```bash
-./Alltest.report
+./Alltest --report --html
 # You can find the HTML reports in reports/ directory if everything went fine
 ```
 
