@@ -1,3 +1,7 @@
+> [!WARNING]
+> Again, this is now outdated, the switch to JSON reports made integration with text editors
+> a lot easier
+
 ## Integration with text editors
 
 > Currently, Catch2 has no official editor integration facilities, but if your editor can take it;
