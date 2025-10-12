@@ -2,6 +2,14 @@ So, you're looking for a unit testing framework to help you discover bugs and ke
 your (OpenFOAM-related) code's quality high enough? Well, that is hard to achieve,
 and this is my attempt at it! Enjoy!
 
+<!-- mtoc-start:984f9ac -->
+
+* [Motivation](#motivation)
+* [Prerequisites](#prerequisites)
+* [Design principles](#design-principles)
+
+<!-- mtoc-end:984f9ac -->
+
 ## Motivation
 
 Writing OpenFOAM code and hoping for the best is a very common practice in the OpenFOAM community.
@@ -28,8 +36,7 @@ To compile and run tests with this framework, you need:
 - What's required to build [Catch2 v3.x](https://github.com/catchorg/Catch2) library
     (mainly a recent `cmake` with common build essentials).
 
-To generate HTML reports from Catch2's XML reporter output; you'll want to install `xsltproc`
-as we already have a style sheet available for it.
+**Note:** HTML report generation via `xsltproc` is deprecated in v2.0.0. Use `--report` for JSON output instead.
 
 ## Design principles
 

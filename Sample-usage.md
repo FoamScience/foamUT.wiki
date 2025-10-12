@@ -6,8 +6,9 @@
     [these](https://github.com/FoamScience/foamUT/tree/master/.github/workflows) are the workflow
     files.
 
-- The [OpenFOAM parallelization workshop](https://openfoam-parallelisation-course.github.io/) takes advantage
-    of the unit-testing framework to check if a task was correctly implemented during hands-on sessions.
+- The [OFParallelizationWorkshop2022](https://github.com/FoamScience/OFParallelizationWorkshop2022)
+    exercises repository also uses a deprecated iteration of the framework. The unit testing framework
+    helps check if a task was correctly implemented during a hands-on session (during an online workshop)
 
 - The [blastAMR](https://github.com/STFS-TUDa/blastAMR) unit tests adaptive mesh refinement and load-balancer
     behavior for OpenFOAM using `foamUT`.

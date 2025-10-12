@@ -2,30 +2,57 @@
 > - [Catch2 test cases and sections](https://github.com/catchorg/Catch2/blob/devel/docs/test-cases-and-sections.md)
 > - [Catch2 assertions](https://github.com/catchorg/Catch2/blob/devel/docs/assertions.md)
 
+<!-- mtoc-start:95c2389 -->
+
+* [Proper test case usage](#proper-test-case-usage)
+  * [Tag all your test cases](#tag-all-your-test-cases)
+  * [Parallel runs of the OpenFOAM cases](#parallel-runs-of-the-openfoam-cases)
+* [Supply your own tests](#supply-your-own-tests)
+  * [Writing code for your tests](#writing-code-for-your-tests)
+  * [Setup the test case environment](#setup-the-test-case-environment)
+  * [Check if an expression is true](#check-if-an-expression-is-true)
+  * [Tear-down of the test case environment](#tear-down-of-the-test-case-environment)
+  * [Ship your own OpenFOAM cases](#ship-your-own-openfoam-cases)
+
+<!-- mtoc-end:95c2389 -->
+
 ## Proper test case usage
 
 Catch2 supports both regular Test Case and BDD-style (Given, When, Then...) test cases. Although it's recommended
 to stick to a single style throughout your test codebase; there is nothing stopping you from mixing and matching -
 especially if you want type-based test cases.
 
-This section details on how you should decorate your test case so it plays nice with the `./Alltest`  script.
+This section details on how you should decorate your test case so it plays nice with the `./foamut` command (or `./Alltest` for backward compatibility).
 
 ### Tag all your test cases
 
-The `./Alltest` script uses tags to execute your test case:
-- In serial or parallel.
+The `./foamut` command uses tags to execute your test case:
+- In serial (default) or parallel (`--parallel` flag).
 - On an associated OpenFOAM case (from the `cases` directory).
+- In standalone mode (`--standalone` flag) for tests not requiring OpenFOAM cases.
 
 A typical test case, which runs both in serial and in parallel, on the cavity case, will usually look like this:
 ```cpp
 // BTW you still can use other tags here and it won't affect how tests run
-// The same applies to BBD-style test cases. See exampleTests for inspiration
+// The same applies to BDD-style test cases. See exampleTests for inspiration
 TEST_CASE("Case title", "[serial][parallel][cavity][myOwnTag]")
 {
-    // This test case will get executed both in serial and in parallel
+    // This test case will get executed in serial mode with: ./foamut
+    // And in parallel mode with: ./foamut --parallel
     // It will get executed when the cases/cavity case gets processed
-    // But if there is no cases/myOwnTag, the script won't try to treat that tag
+    // But if there is no cases/myOwnTag, foamut won't try to treat that tag
     // as an OpenFOAM case.
+    // ...
+}
+```
+
+For tests that don't require an OpenFOAM case:
+```cpp
+TEST_CASE("Standalone test", "[serial]")
+{
+    // This test runs with: ./foamut --standalone
+    // It doesn't need any OpenFOAM case setup
+    // timePtr and argsPtr will be nullptr in standalone mode
     // ...
 }
 ```

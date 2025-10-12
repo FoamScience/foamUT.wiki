@@ -3,56 +3,142 @@
 As a user of the framework, you have complete freedom in altering its behavior. This document describes some
 common ways to do so.
 
-## The Alltest script
+## The foamut command (v2.0.0)
 
-### Getting around compilation problems when attempting to compile with multiple OpenFOAM versions
+`foamut` is built with [bashly](https://bashly.dannyb.co/), making it easy to extend and customize.
 
-To be able to compile your code with all OpenFOAM forks, all versions need to have the libraries you're linking
-the test driver to. This is not the case; because, at least, Foam-Extend doesn't have a `libPstream.so`. Its
-parallel functionality is still in `libfoam.so`.
+### Source code structure
 
-The solution to this to have a list of vital libraries which need to be present on each system. If there is no such
-library file, we create a dummy one and remove it when all the tests are finished. This is translated into
-`dummyLibChecks` Bash variable near the start of the `Alltest` script.
+The source code is organized under `src/`:
+- `src/bashly.yml` - CLI configuration and help text
+- `src/initialize.sh` - Pre-execution setup
+- `src/root_command.sh` - Main orchestration logic
+- `src/lib/*.sh` - Helper functions for compilation, test execution, and cleanup
 
-This is a decent solution; because without that dummy file, you wouldn't be able to compile your tests. But
-it should never be actually loaded. If it gets accidentally loaded, the compiler will complain that it's too short.
+To modify behavior, edit the relevant file and regenerate:
+```bash
+./generate.sh
+```
 
-### Where to run the OpenFOAM cases
+### Environment variables
 
-The test OpenFOAM cases are actually run off-tree, to minimize interaction between test cases.
-A case gets copied to `/dev/shm` by default (that's a path on your RAM, not on your hard disk).
-If you want to change this behavior, change the `caseRun` variable near the start of `Alltest` to some other part.
+Control foamut behavior with these environment variables:
 
-### Set a TimeOut for tests
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `CATCH_TIMEOUT` | `60` | Test timeout in seconds |
+| `FOAM_FOAMUT_TESTS` | - | External tests directory (auto-symlinked) |
+| `FOAM_FOAMUT` | auto | Path to foamUT repository root |
+| `FOAM_FOAMUT_NPROCS` | `2` | Number of processors for parallel standalone tests |
 
-In CI environments, timing-out commands that might hang is crucial. `Alltest` makes sure your processes get killed
-even if they get into some sort of an infinite loop, or just hang for whatever reason.
+### Getting around compilation problems with multiple OpenFOAM versions
 
-The default timeout is 15 secs, and you can change it by simply setting the `CATCH_TIMEOUT` environment variable.
+To support all OpenFOAM forks, foamut creates dummy libraries for missing dependencies.
+For example, Foam-Extend doesn't have `libPstream.so` (functionality is in `libfoam.so`).
 
-## The proposed test driver
+This is handled in `src/lib/create_dummy_libs.sh`:
+```bash
+dummyLibChecks="Pstream dynamicFvMesh"
+```
 
-The [example test driver](https://github.com/FoamScience/foamUT/blob/master/tests/testDriver.C) is written in a way
-that works with any OpenFOAM fork, simply by letting the fork handle the OpenFOAM initialization parts on its own.
+Dummy libraries are created if missing and cleaned up after tests finish.
 
-The idea is to split options passed to Catch and options passed to the OpenFOAM side with a `---`:
+### Where OpenFOAM cases are run
+
+Test cases are run off-tree to minimize interaction:
+- Location: `/tmp/foamUtCases` (defined in `src/root_command.sh`)
+- Cases are copied here before each test run
+- Cleaned up automatically after tests complete
+
+To change the location, edit `caseRun` variable in `src/root_command.sh`:
+```bash
+caseRun=/your/custom/path
+./generate.sh
+```
+
+### Set a timeout for tests
+
+In CI environments, timeouts prevent hanging processes:
+```bash
+# Set custom timeout (default: 60 seconds)
+export CATCH_TIMEOUT=120
+
+# Run tests
+./foamut
+```
+
+Timeout is automatically disabled when using `--test-prefix` (for debugging).
+Use `--force-timeout` to keep it:
+```bash
+./foamut --test-prefix "gdb --args" --force-timeout
+```
+
+## The test driver
+
+The [test driver](https://github.com/FoamScience/foamUT/blob/master/tests/testDriver.C) works with
+any OpenFOAM fork by letting each fork handle OpenFOAM initialization on its own.
+
+### Command-line argument separation
+
+The test driver splits arguments using `---` as separator:
 ```bash
 /path/to/testDriver [Catch2_params] --- [OpenFOAM_params]
-# Example: run the driver on the cavity case in parallel
-# -s is passed to catch to make it show details on successful tests too
+```
+
+Example - run on cavity case in parallel:
+```bash
 mpirun -np 4 ./testDriver -s --- -case /dev/shm/cavity -parallel
 ```
 
-You don't have to stick to this design; you can always ship your own test driver with your tests
-and replace this file when needed.
+**Note:** With `foamut`, you don't need to worry about this - it's handled automatically!
 
-Another thing the proposed test driver does is it instructs `FoamFatal` to **throw exceptions**
-so Catch2 can trap them and continue execution of other test cases even if one fails. The effect
-of this setting is that you won't see the "Foam FATAL ERROR" messages  on the console anymore.
+### Custom test drivers
 
-To reverse this effect, you can add `FatalError.dontThrowExceptions();` at the start of the failing test
-to see the full error message as you normally do with solvers.
+Use `--test-driver` to provide your own test driver source:
+```bash
+./foamut --test-driver /path/to/myTestDriver.C
+```
+
+Your custom driver will be compiled and used instead of the default one.
+
+### Exception handling
+
+The test driver instructs `FatalError` to **throw exceptions** instead of aborting:
+```cpp
+Foam::FatalError.throwExceptions();
+```
+
+This allows Catch2 to catch errors and continue with other tests. You won't see
+"FOAM FATAL ERROR" messages on the console anymore.
+
+To see full error messages in a specific test:
+```cpp
+TEST_CASE("My test", "[serial]") {
+    // Disable exception throwing for this test only
+    Foam::FatalError.dontThrowExceptions();
+
+    // Your test code that might trigger FatalError
+    // ...
+}
+```
+
+### Standalone mode support
+
+In standalone mode (`--standalone`), the test driver sets:
+```cpp
+argsPtr = nullptr;
+timePtr = nullptr;
+```
+
+Your tests should check for this:
+```cpp
+TEST_CASE("Standalone test", "[serial]") {
+    if (timePtr == nullptr) {
+        // Running in standalone mode - no OpenFOAM case
+        // Test pure C++ logic without mesh/time objects
+    }
+}
+```
 
 ## Integration with text editors
 

@@ -7,66 +7,85 @@
 > Currently, Catch2 has no official editor integration facilities, but if your editor can take it;
 > you can easily configure it to do what you want when you want and in the way you want.
 
-Catch2 already has most of the functionality required to integrate with most text editors and IDEs. Mainly,
-the output from XML reporters is structured in a simple straightforward way which makes it easy to convert
-those reports to JSON, a format most text editors understand.
+Catch2 already has most of the functionality required to integrate with most text editors and IDEs. The
+`foamut` command provides JSON output via the `--report` flag and can be combined with Catch2's native
+reporters to create rich editor integrations.
 
-There is a [Alltest.oneFile script](https://github.com/FoamScience/foamUT/blob/master/Alltest.oneFile)
-which compiles and executes tests only mentioned in a single file you pass to the script.
-The report is consolidated into `reports/<libName>.xml` which can be fed to `xq`
-(a utility to convert XML to JSON and treat in a `jq` style).
+### General Integration Approach
 
-> You don't have to wait for tests in other files to compile and execute. We make test results
-> available to the text editor as soon as possible by compiling and executing only tests in the file
-> you pass to the script as an argument
+Modern text editors (like Neovim, VS Code, Emacs, etc.) can integrate with foamUT using the following approach:
 
-A sample of what can be done by integrating **foamUT** tests with [Neovim](https://github.com/neovim/neovim) for
-example is shown bellow (This can be done in approx. 150 lines of Lua code):
+1. **Test Discovery**: Use `./foamut --list-tests -r json` to discover available tests and their metadata
+2. **Test Execution**: Run specific tests with `./foamut "[test-name]" -r json --report` for detailed results
+3. **Parse Results**: Process JSON output to extract assertion locations and status
+4. **Display Feedback**: Show test status inline using your editor's diagnostic/virtual text APIs
+
+### Key foamUT Features for Editor Integration
+
+- **JSON Reporter**: Use `-r json` for machine-readable output
+- **Test Listing**: `--list-tests` and `--list-tags` for test discovery
+- **Selective Execution**: Tag-based filtering (e.g., `"[serial][cavity]"`) to run specific tests
+- **Source Location**: Catch2 includes file paths and line numbers in JSON output
+- **Report Files**: `--report` generates structured JSON reports in `reports/` directory
+
+### Example: Neovim Integration
+
+A sample integration with [Neovim](https://github.com/neovim/neovim) can provide real-time test feedback
+directly in your editor (as shown below). This type of integration typically involves:
+
+- Spawning `./foamut` asynchronously using your editor's job/process APIs
+- Parsing JSON output to extract assertion results
+- Using tree-sitter to find test cases under the cursor
+- Setting diagnostics and virtual text at assertion locations
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/34474472/200134328-4f8aa363-51cc-4731-9a73-f1354a97f05f.gif" width="85%" alt="Catch2 foamUT Neovim integration">
 </p>
 
-To parse the generated consolidated XML report into usable JSON objects,
-you can use the following `xq` command:
-```bash
-# This supports multiple expressions in a test case:
-# TEST_CASE("....", "[case1][case2][serial][parallel]")
-# {
-#      REQUIRE(...);
-#      CHECK(...);
-# }
-# 
-# To install (yes, it's a y, not x): pip install yq
-#
-# $par denotes the parent <TestCase> tag, which you can use to retrieve some metadata about the 
-# test run.
-xq '[ .AllTestsForFile.Catch2TestRun[]
-    | select(.) as $par | .. | select(.Expression?  // empty) |
-    if (.Expression | type == "array") then
-    .Expression[] |
-    {
-        "name": $par."@name",
-        "proc": $par."@proc",
-        "version":  $par."@catch2-version",
-        "filters": $par."@filters",
-        "success": ."@success",
-        "filename": ."@filename",
-        "line": ."@line",
-        "version": $par."@catch2-version",
-        "full": .
+### JSON Output Structure
+
+The JSON reporter provides detailed test run information:
+
+```json
+{
+  "metadata": {
+    "name": "libName",
+    "filters": "[serial][cavity]"
+  },
+  "test-run": {
+    "test-cases": [
+      {
+        "name": "Test case name",
+        "runs": [
+          {
+            "path": [
+              {
+                "kind": "assertion",
+                "status": true,
+                "source-location": {
+                  "filename": "test.C",
+                  "line": 42
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "totals": {
+      "assertions": {
+        "passed": 10,
+        "failed": 0
+      }
     }
-    else
-    {
-        "name": $par."@name",
-        "proc": $par."@proc",
-        "version":  $par."@catch2-version",
-        "filters": $par."@filters",
-        "success": .Expression."@success",
-        "filename": .Expression."@filename",
-        "line": .Expression."@line",
-        "version": $par."@catch2-version"
-    }
-    end
-    ]' reports/exampleTests.xml
+  }
+}
 ```
+
+### Implementation Tips
+
+1. **Environment Check**: Verify `FOAM_FOAMUT` and `WM_PROJECT` environment variables
+2. **Async Execution**: Run foamut in background to avoid blocking the editor
+3. **Caching**: Cache test discoveries to speed up cursor-based test execution
+4. **Standalone Mode**: Use `--standalone` for tests that don't require OpenFOAM cases
+5. **Multi-test Support**: Group assertions by file for batch diagnostic updates

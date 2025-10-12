@@ -1,5 +1,13 @@
 # What makes a good test
 
+<!-- mtoc-start:0696412 -->
+
+* [Why write unit/integration tests](#why-write-unitintegration-tests)
+* [What testable OpenFOAM code looks like](#what-testable-openfoam-code-looks-like)
+* [What exactly should I test](#what-exactly-should-i-test)
+
+<!-- mtoc-end:0696412 -->
+
 ## Why write unit/integration tests
 
 - To make sure new functionality works as intended
